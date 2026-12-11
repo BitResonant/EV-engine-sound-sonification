@@ -2,7 +2,9 @@
 
 A real-time synthesis engine that turns live vehicle telemetry into an interior engine sound for electric vehicles. A Python bridge reads RPM, engine load and speed from the OBD-II port and streams them over OSC to a hybrid wavetable/granular engine in Max MSP. The system was tested on the road.
 
-[Matteo Caruso Linardon](https://carusolinardon.com) led the research and DSP development. Road testing was done with Luca Piscanec, who provided the test vehicle and drove all recorded sessions.
+[Matteo Caruso Linardon](https://carusolinardon.com) led the research and DSP development. Road testing was done with Gabriele Piscanec, who provided the test vehicle and drove all recorded sessions.
+
+Project page: https://carusolinardon.com/ev-engine-sound
 
 [![License: CC BY-NC-SA 4.0](https://licensebuttons.net/l/by-nc-sa/4.0/88x31.png)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
@@ -331,7 +333,7 @@ The evaluation took place in the real deployment context, and it has limits. The
 - **One vehicle.** All 22,367 frames come from a single combustion test car. Frame rate, PID latency and value ranges will differ on other vehicles.
 - **CPU was measured on one fast machine.** 1 to 3% of the audio deadline on an M4 Pro says little about an automotive head unit, where the same patch could plausibly cost an order of magnitude more. The voice-count headroom shown [above](#cpu-cost) applies to a laptop. On an embedded target the 36-voice limit may be the economic constraint it was first assumed to be. Nothing has been profiled on deployment-class hardware.
 - **Perceptual judgements are not instrumented.** All timbral decisions were made by ear, by two listeners. End-to-end latency was not measured either. The road test video is unedited, so the delay between throttle input and sound response can be seen in real time, and it reads as immediate.
-- **No user study.** The claim that this feedback helps a driver estimate speed and effort rests on first-hand report. The driver, Luca Piscanec, confirmed at the wheel that he could hear engine effort as intended, and the [examination panel](#examination-in-the-car) reported the same. There was no task, no control condition, and no participants beyond the people who built the system and the people grading it, so the premise remains untested.
+- **No user study.** The claim that this feedback helps a driver estimate speed and effort rests on first-hand report. The driver, Gabriele Piscanec, confirmed at the wheel that he could hear engine effort as intended, and the [examination panel](#examination-in-the-car) reported the same. There was no task, no control condition, and no participants beyond the people who built the system and the people grading it, so the premise remains untested.
 
 ---
 
